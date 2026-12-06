@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game Dev Portfolio</title>
+<title>Ahmad Kisswani | Game Developer</title>
+<meta name="description" content="Ahmad Kisswani – Unity game developer and gameplay programmer. Computer Science graduate with 2 released games on itch.io.">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
@@ -12,10 +13,13 @@
 --pink:#ff008c;
 --cyan:#00f7ff;
 --yellow:#ffe600;
+--green:#39ff88;
 --bg:#0a0014;
 }
 
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
 
 body{
 margin:0;
@@ -27,16 +31,33 @@ var(--bg);
 background-size:40px 40px;
 color:white;
 overflow-x:hidden;
+line-height:1.6;
 }
 
+/* ===== NAV ===== */
+nav{
+position:fixed;
+top:0;left:0;right:0;
+display:flex;
+justify-content:center;
+gap:22px;
+padding:14px 10px;
+background:rgba(10,0,20,.85);
+border-bottom:2px solid var(--pink);
+z-index:10;
+font-size:.8rem;
+flex-wrap:wrap;
+}
+
+/* ===== HERO ===== */
 .hero{
-height:100vh;
+min-height:100vh;
 display:flex;
 flex-direction:column;
 justify-content:center;
 align-items:center;
 text-align:center;
-padding:20px;
+padding:80px 20px 20px;
 }
 
 h1{
@@ -64,6 +85,7 @@ section{
 max-width:1100px;
 margin:auto;
 padding:70px 20px;
+scroll-margin-top:60px;
 }
 
 .section-title{
@@ -72,10 +94,12 @@ text-shadow:0 0 12px var(--yellow);
 font-size:2rem;
 }
 
+/* ===== PROJECTS ===== */
 .projects{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
 gap:25px;
+align-items:start;
 }
 
 .card{
@@ -93,6 +117,49 @@ box-shadow:0 0 25px var(--pink);
 
 .card h3{
 color:var(--cyan);
+margin-bottom:8px;
+}
+
+.cover{
+width:100%;
+border-radius:6px;
+box-shadow:0 0 10px rgba(0,247,255,0.4);
+display:block;
+margin-bottom:12px;
+}
+
+.tags{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:8px 0 12px;
+font-size:.7rem;
+}
+
+.tag{
+padding:4px 8px;
+border:1px solid var(--cyan);
+color:var(--cyan);
+}
+
+.tag.released{
+border-color:var(--green);
+color:var(--green);
+box-shadow:0 0 8px rgba(57,255,136,.4);
+}
+
+.features{
+padding-left:20px;
+font-size:.85rem;
+}
+
+.features li{margin-bottom:6px}
+
+.highlight{
+font-size:.85rem;
+border-left:3px solid var(--yellow);
+padding-left:10px;
+color:#ddd;
 }
 
 /* ===== PROJECT DETAILS ===== */
@@ -106,7 +173,7 @@ transition: all 0.5s ease;
 }
 
 .project-details.open{
-max-height:2000px;
+max-height:4000px;
 opacity:1;
 margin-top:15px;
 transform: translateY(0);
@@ -120,11 +187,10 @@ box-shadow:0 0 10px rgba(0,247,255,0.4);
 display:block;
 }
 
-.project-details .btn{
-display:block;
-width:fit-content;
-margin:20px auto 0 auto;
-text-align:center;
+.card-actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
 }
 
 /* ===== BUTTON ===== */
@@ -136,35 +202,25 @@ text-decoration:none;
 color:black;
 background:var(--yellow);
 font-weight:bold;
+font-family:inherit;
+font-size:.85rem;
+border:none;
+cursor:pointer;
 }
 
-.in-progress-box{
-margin-top:15px;
-padding:12px 18px;
-border:2px dashed var(--cyan);
-color:var(--cyan);
-text-align:center;
-font-weight:bold;
-letter-spacing:2px;
-background:rgba(0,247,255,0.05);
-box-shadow:0 0 10px rgba(0,247,255,0.2);
-animation:pulseGlow 1.5s infinite;
+.btn:hover{
+color:black;
+box-shadow:0 0 15px var(--yellow);
+text-shadow:none;
 }
 
-@keyframes pulseGlow{
-0%{
-opacity:0.6;
-box-shadow:0 0 5px rgba(0,247,255,0.2);
+.btn.alt{
+background:transparent;
+color:var(--yellow);
+border:2px solid var(--yellow);
 }
-50%{
-opacity:1;
-box-shadow:0 0 15px rgba(0,247,255,0.5);
-}
-100%{
-opacity:0.6;
-box-shadow:0 0 5px rgba(0,247,255,0.2);
-}
-}
+
+.btn.alt:hover{color:var(--yellow)}
 
 /* ===== SKILLS ===== */
 .skills{
@@ -191,6 +247,12 @@ color: var(--pink);
 text-shadow: 0 0 10px var(--pink);
 }
 
+.contact{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
 /* ===== FOOTER ===== */
 footer{
 text-align:center;
@@ -213,10 +275,22 @@ transparent 3px
 );
 pointer-events:none;
 }
+
+@media (prefers-reduced-motion: reduce){
+*{transition:none !important}
+}
 </style>
 </head>
 
 <body class="scanline">
+
+<!-- NAV -->
+<nav>
+  <a href="#profile">PROFILE</a>
+  <a href="#games">GAMES</a>
+  <a href="#skills">SKILLS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
 
 <!-- HERO -->
 <div class="hero">
@@ -224,84 +298,121 @@ pointer-events:none;
     <h1>Ahmad Kisswani</h1>
     <div class="tagline">Game Developer // Game Programmer</div>
     <p>Building stylish gameplay experiences inspired by classic and indie games.</p>
+    <a href="#games" class="btn">▶ VIEW MY GAMES</a>
   </div>
 </div>
 
 <!-- PROFILE -->
-<section>
+<section id="profile">
 <h2 class="section-title">PLAYER PROFILE</h2>
 <div class="pixel-box">
 <p>
-Computer Science graduate and aspiring game developer.
-Focused on Unity, gameplay programming, mechanics,
-AI systems, and player experiences.
+Computer Science graduate and Unity game developer. I build complete,
+playable games in C#, with a focus on gameplay programming, enemy AI and
+game systems. I have released 2 games on itch.io.
 </p>
 </div>
 </section>
 
 <!-- PROJECTS -->
-<section>
+<section id="games">
 <h2 class="section-title">DEVELOPED GAMES</h2>
 
 <div class="projects">
 
-<!-- PLANE SIM -->
+<!-- SADA AL-SUYUF (best game goes first) -->
 <div class="card">
-<h3>SIMPLE PLANE SIMULATOR</h3>
+<img class="cover" src="https://auxinn.github.io/Portfolie/Image%20Sequence_001_0204.png" alt="Sada Al-Suyuf: a knight fighting a wave of enemies at the citadel of Jabal Al-Qal'a" loading="lazy">
 
-<p>A PC flight simulator built in Unity (C#).</p>
+<h3>SADA AL-SUYUF</h3>
 
-<button class="btn" onclick="toggleProject('plane')">
-SHOW PROJECT
-</button>
-
-<div id="plane" class="project-details">
+<div class="tags">
+  <span class="tag released">✅ RELEASED</span>
+  <span class="tag">SOLO DEV</span>
+  <span class="tag">UNITY</span>
+  <span class="tag">C#</span>
+</div>
 
 <p>
-Implemented forward movement, controls, camera system,
-speed boost, collision detection, and split-screen multiplayer.
+A wave-based survival game where a lone knight defends the ancient citadel
+of Jabal Al-Qal'a against endless waves of enemies.
 </p>
 
-<img src="PlaneSimShottt.png">
-<img src="PlaneSimulatorMainMenu.png">
-<img src="PlaneSimulatorShots.png">
-<img src="PlaneSimShot.png">
-<img src="PlaneSimShots.png">
-
-<a href="https://auxinnn.itch.io/plane-simulator" target="_blank" class="btn">
-▶ START GAME
-</a>
-
+<div class="card-actions">
+  <a href="https://auxinnn.itch.io/sada-al-soyuf" target="_blank" rel="noopener" class="btn">▶ PLAY</a>
+  <button class="btn alt" onclick="toggleProject('medieval', this)" aria-expanded="false" aria-controls="medieval">SHOW DETAILS</button>
 </div>
-</div>
-
-<!-- MEDIEVAL -->
-<div class="card">
-<h3>Sada Al-Suyuf</h3>
-
-<button class="btn" onclick="toggleProject('medieval')">
-SHOW PROJECT
-</button>
 
 <div id="medieval" class="project-details">
 
-<p>
-A wave-based survival game where a lone knight 
-defends the ancient citadel of Jabal Al-Qal'a 
-against endless waves of enemies.
+<!-- EDIT: replace the [bracketed] items with what you actually built, and delete anything that isn't true -->
+<ul class="features">
+  <li>[Wave spawner with difficulty that increases each wave]</li>
+  <li>[Enemy AI that chases and attacks the player]</li>
+  <li>[Melee combat with hit detection]</li>
+  <li>[Health, damage and game-over loop]</li>
+  <li>[Main menu and in-game UI]</li>
+</ul>
+
+<p class="highlight">
+<!-- EDIT: the hardest problem you solved in this game -->
+Highlight: [e.g. balancing difficulty across waves]
 </p>
 
-<img src="Image Sequence_001_0015.png">
-<img src="Image Sequence_001_0053.png">
-<img src="Image Sequence_001_0166.png">
-<img src="Image Sequence_001_0204.png">
-<img src="Image Sequence_001_0467.png">
-<img src="Image Sequence_001_0827.png">
-<img src="Image Sequence_001_1995.png">
+<img src="https://auxinn.github.io/Portfolie/Image%20Sequence_001_0015.png" alt="Sada Al-Suyuf gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/Image%20Sequence_001_0053.png" alt="Sada Al-Suyuf gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/Image%20Sequence_001_0166.png" alt="Sada Al-Suyuf gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/Image%20Sequence_001_0467.png" alt="Sada Al-Suyuf gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/Image%20Sequence_001_0827.png" alt="Sada Al-Suyuf gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/Image%20Sequence_001_1995.png" alt="Sada Al-Suyuf gameplay screenshot" loading="lazy">
 
-<a href="https://auxinnn.itch.io/sada-al-soyuf" target="_blank" class="btn">
-▶ START GAME
-</a>
+<!-- EDIT: change this link to the game's repo, e.g. https://github.com/AuXiNN/Sada-Al-Suyuf -->
+<a href="https://github.com/AuXiNN" target="_blank" rel="noopener" class="btn alt">💻 SOURCE CODE</a>
+
+</div>
+</div>
+
+<!-- PLANE SIM -->
+<div class="card">
+<img class="cover" src="https://auxinn.github.io/Portfolie/PlaneSimulatorMainMenu.png" alt="Simple Plane Simulator main menu" loading="lazy">
+
+<h3>SIMPLE PLANE SIMULATOR</h3>
+
+<div class="tags">
+  <span class="tag released">✅ RELEASED</span>
+  <span class="tag">SOLO DEV</span>
+  <span class="tag">UNITY</span>
+  <span class="tag">C#</span>
+</div>
+
+<p>A PC flight simulator with local split-screen multiplayer.</p>
+
+<div class="card-actions">
+  <a href="https://auxinnn.itch.io/plane-simulator" target="_blank" rel="noopener" class="btn">▶ PLAY</a>
+  <button class="btn alt" onclick="toggleProject('plane', this)" aria-expanded="false" aria-controls="plane">SHOW DETAILS</button>
+</div>
+
+<div id="plane" class="project-details">
+
+<ul class="features">
+  <li>Flight movement and controls</li>
+  <li>Camera system</li>
+  <li>Speed boost</li>
+  <li>Collision detection</li>
+  <li>Split-screen multiplayer</li>
+</ul>
+
+<p class="highlight">
+Highlight: split-screen multiplayer with two cameras and independent controls for two players.
+</p>
+
+<img src="https://auxinn.github.io/Portfolie/PlaneSimShottt.png" alt="Plane Simulator gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/PlaneSimulatorShots.png" alt="Plane Simulator gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/PlaneSimShot.png" alt="Plane Simulator gameplay screenshot" loading="lazy">
+<img src="https://auxinn.github.io/Portfolie/PlaneSimShots.png" alt="Plane Simulator split-screen screenshot" loading="lazy">
+
+<!-- EDIT: change this link to the game's repo -->
+<a href="https://github.com/AuXiNN" target="_blank" rel="noopener" class="btn alt">💻 SOURCE CODE</a>
 
 </div>
 </div>
@@ -310,26 +421,30 @@ against endless waves of enemies.
 </section>
 
 <!-- SKILLS -->
-<section>
+<section id="skills">
 <h2 class="section-title">SKILLS</h2>
 <div class="skills">
 <span class="skill">UNITY</span>
 <span class="skill">C#</span>
 <span class="skill">GAMEPLAY PROGRAMMING</span>
 <span class="skill">OOP</span>
+<span class="skill">ENEMY AI</span>
+<span class="skill">PHYSICS &amp; COLLISIONS</span>
 <span class="skill">GIT</span>
-<span class="skill">BASIC ENEMY AI</span>
-<span class="skill">PHYSICS & COLLISIONS</span>
 </div>
 </section>
 
 <!-- CONTACT -->
-<section>
+<section id="contact">
 <h2 class="section-title">GET IN TOUCH</h2>
 
+<div class="contact">
 <a href="mailto:ahmadkisswani02@gmail.com" class="btn">EMAIL</a>
-<a href="https://github.com/AuXiNN" target="_blank" class="btn">GITHUB</a>
-<a href="https://www.linkedin.com/in/ahmad-kisswani-b376b225a/" target="_blank" class="btn">LINKEDIN</a>
+<a href="https://github.com/AuXiNN" target="_blank" rel="noopener" class="btn">GITHUB</a>
+<a href="https://www.linkedin.com/in/ahmad-kisswani-b376b225a/" target="_blank" rel="noopener" class="btn">LINKEDIN</a>
+<!-- EDIT: upload your CV as CV.pdf to the repo, next to index.html -->
+<a href="CV.pdf" target="_blank" class="btn alt">📄 DOWNLOAD CV</a>
+</div>
 
 </section>
 
@@ -339,17 +454,23 @@ STAY GAMING
 
 <!-- SCRIPT -->
 <script>
-function toggleProject(id){
-  const all = document.querySelectorAll('.project-details');
-
-  all.forEach(p => {
+function toggleProject(id, btn){
+  document.querySelectorAll('.project-details').forEach(p => {
     if(p.id !== id){
-      p.classList.remove("open");
+      p.classList.remove('open');
+    }
+  });
+  document.querySelectorAll('[aria-controls]').forEach(b => {
+    if(b !== btn){
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = 'SHOW DETAILS';
     }
   });
 
   const target = document.getElementById(id);
-  target.classList.toggle("open");
+  const isOpen = target.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen);
+  btn.textContent = isOpen ? 'HIDE DETAILS' : 'SHOW DETAILS';
 }
 </script>
 
